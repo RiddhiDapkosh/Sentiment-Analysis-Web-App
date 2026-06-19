@@ -6,6 +6,20 @@ import pickle
 import re
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
+import nltk
+
+nltk.download('stopwords')
+nltk.download('punkt')
+
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+stop_words = set(ENGLISH_STOP_WORDS)
+stop_words.discard('not')
+# from nltk.corpus import stopwords
+# from nltk.tokenize import word_tokenize
+
+# stop_words = set(stopwords.words('english'))
+# stop_words.discard('not')
 
 # Ensure NLTK data is available (if running directly without prior download)
 # try:
@@ -24,7 +38,8 @@ if 'not' in stop_words:
 def clean_text(text):
     text = str(text).lower()
     text = re.sub(r'[^a-zA-Z ]', '', text)
-    words = word_tokenize(text)
+    # words = word_tokenize(text)
+    words = text.split()
     words = [word for word in words if word not in stop_words]
     return " ".join(words)
 
