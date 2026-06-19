@@ -1,0 +1,12 @@
+pandas
+numpy
+nltk
+scikit-learn
+kagglehub
+deep-translator
+langdetect
+streamlit
+pyngrok
+matplotlib
+wordcloud
+seaborn
